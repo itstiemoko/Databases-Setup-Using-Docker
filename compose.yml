@@ -1,0 +1,58 @@
+###Docker documentation: https://docs.docker.com/compose/compose-file
+###Env documentation:
+### https://docs.docker.com/compose/environment-variables
+### https://docs.docker.com/reference/compose-file/services/#env_file
+### https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/#use-the-env_file-attribute
+
+services:
+  ###MySQL Service###
+  # mysql:
+  #   ###Documentation: https://hub.docker.com/_/mysql
+  #   image: mysql:9
+  #   container_name: db_ineema
+  #   restart: always
+
+  #   ###Set environment variables without using a .env file###
+  #   # environment:
+  #   #   ###Set this line to allow connections from provided host.
+  #   #   ###You can set it to '%' to allow connections from any host, but it's less secure.
+  #   #   ###Or set it to 'localhost' to restrict connections to local only.
+  #   #   #MYSQL_ROOT_HOST: '...'
+  #   #   MYSQL_ROOT_PASSWORD: '#T1s1@20'
+  #   #   MYSQL_DATABASE: mydb
+  #   #   MYSQL_USER: user
+  #   #   MYSQL_PASSWORD: '1234'
+
+  #   ###Set environment variables using a .env file###
+  #   env_file:
+  #     - path: './.env'
+  #       required: true # default
+  #   ports:
+  #     - "3306:3306"
+  #   volumes:
+  #     - mysql_data_ineema:/var/lib/mysql
+
+  ###PostgreSQL Service###
+  postgres:
+    ###Documentation: https://hub.docker.com/_/postgres
+    image: postgres:17
+    container_name: db_ineema
+    restart: always
+
+    ###Set environment variables without using a .env file###
+    # environment:
+    #   POSTGRES_DB: mydb
+    #   POSTGRES_USER: user
+    #   POSTGRES_PASSWORD: 1234
+    ###Set environment variables using a .env file###
+    env_file:
+      - path: './.env'
+        required: true # default
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_ineema:/var/lib/postgresql/data
+
+volumes:
+  mysql_data_ineema:
+  postgres_data_ineema:
