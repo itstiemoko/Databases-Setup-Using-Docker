@@ -1,4 +1,4 @@
-# Docker Compose some databases
+# Setup some databases using Docker / Docker Compose
 
 This project provides a `compose.yml` file to quickly set up some databases for development or testing.
 
